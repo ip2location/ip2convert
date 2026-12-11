@@ -17,13 +17,15 @@ var cmdCSV2BINDBPackage string
 var cmdCSV2BINInput string
 var cmdCSV2BINOutput string
 
-const version string = "1.2.3"
+const version string = "2.0.0"
 const programName string = "ip2convert Geolocation File Format Converter"
 
 var showVer bool = false
 var maxIPv4Range *big.Int
 var maxIPv4RangePlusOne *big.Int
 var maxIPv6Range *big.Int
+
+var olsonTimeZone = make(map[string]string) // storing country code/region/city to Olson timezone.
 
 func init() {
 	maxIPv4Range = big.NewInt(4294967295)
@@ -76,6 +78,14 @@ func main() {
 		if cmdCSV2MMDBType == "" {
 			fmt.Println("MMDB type not specified.")
 			return
+		}
+		if cmdCSV2MMDBType == "city" {
+			// load Olson timezone to country code/state/city mapping
+			err := LoadOlsonTimeZone()
+			if err != nil {
+				fmt.Println(err.Error())
+				return
+			}
 		}
 		ConvertCSV2MMDB(cmdCSV2MMDBInput, cmdCSV2MMDBOutput, cmdCSV2MMDBType)
 	case "csv2bin":
@@ -139,20 +149,20 @@ NOTE:
   OR download the free LITE DB1 from https://lite.ip2location.com
 
 
-To convert IP2Location DB9 CSV to MMDB (compatible with GeoLite2-City MMDB format)
+To convert IP2Location DB11 CSV to MMDB (compatible with GeoLite2-City MMDB format)
 
   Usage: EXE csv2mmdb -t city [OPTION]
 
-    -i                   Specify the input path to the DB6 CSV file
+    -i                   Specify the input path to the DB11 CSV file
 
     -o                   Specify the output path to the MMDB file
 
 NOTE:
 
-  The conversion requires the IP2Location DB9 IPv6 CSV file.
+  The conversion requires the IP2Location DB11 IPv6 CSV file.
 
-  You can either subscribe to the commercial DB9 at https://www.ip2location.com
-  OR download the free LITE DB9 from https://lite.ip2location.com
+  You can either subscribe to the commercial DB11 at https://www.ip2location.com
+  OR download the free LITE DB11 from https://lite.ip2location.com
 
 
 To convert IP2Location DB IPv6 CSV to IP2Location BIN

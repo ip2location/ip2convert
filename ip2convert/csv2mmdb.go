@@ -71,8 +71,8 @@ func ConvertCSV2MMDB(input string, output string, mmdbType string) {
 		} else if mmdbType == "country" && len(parts) != 4 {
 			fmt.Println("DB1 CSV should have 4 columns.")
 			return
-		} else if mmdbType == "city" && len(parts) != 9 {
-			fmt.Println("DB9 CSV should have 9 columns.")
+		} else if mmdbType == "city" && len(parts) != 10 {
+			fmt.Println("DB11 CSV should have 10 columns.")
 			return
 		}
 
@@ -102,7 +102,7 @@ func ConvertCSV2MMDB(input string, output string, mmdbType string) {
 				return
 			}
 		} else if mmdbType == "city" {
-			err = AppendDB9CSVRecord(delim, parts, tree)
+			err = AppendDB11CSVRecord(delim, parts, tree)
 			if err != nil {
 				fmt.Println("Invalid CSV data.")
 				return
@@ -198,7 +198,7 @@ func AppendDB1CSVRecord(delim rune, parts []string, tree *mmdbwriter.Tree) error
 	return nil
 }
 
-func AppendDB9CSVRecord(delim rune, parts []string, tree *mmdbwriter.Tree) error {
+func AppendDB11CSVRecord(delim rune, parts []string, tree *mmdbwriter.Tree) error {
 	var err error
 
 	// these 2 fields are used for the special case where we need to split a range due the Go handling of IPv4-mapped IPv6 being treated as plain IPv4
@@ -263,13 +263,21 @@ func AppendDB9CSVRecord(delim rune, parts []string, tree *mmdbwriter.Tree) error
 	if long, err = strconv.ParseFloat(parts[7], 64); err != nil {
 		return err
 	}
+
 	location := mmdbtype.Map{
 		"latitude":  mmdbtype.Float64(lat),
 		"longitude": mmdbtype.Float64(long),
 	}
+
+	// assume case and spelling all up-to-date with cities list
+	if olson, ok := olsonTimeZone[parts[2]+"|"+parts[4]+"|"+parts[5]]; ok {
+		location["time_zone"] = mmdbtype.String(olson)
+	}
+
 	postal := mmdbtype.Map{
 		"code": mmdbtype.String(parts[8]),
 	}
+
 	record["country"] = country
 	record["city"] = city
 	record["postal"] = postal
@@ -290,10 +298,10 @@ func AppendDB9CSVRecord(delim rune, parts []string, tree *mmdbwriter.Tree) error
 				splitIPv6[0] = "281474976710656"
 				splitIPv6[1] = oriEndNum
 
-				if err = AppendDB9CSVRecord(delim, splitIPv4, tree); err != nil {
+				if err = AppendDB11CSVRecord(delim, splitIPv4, tree); err != nil {
 					return err
 				}
-				if err = AppendDB9CSVRecord(delim, splitIPv6, tree); err != nil {
+				if err = AppendDB11CSVRecord(delim, splitIPv6, tree); err != nil {
 					return err
 				}
 			} else if !strings.Contains(err.Error(), "which is in an aliased network") {

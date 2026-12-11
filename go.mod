@@ -1,4 +1,4 @@
-module github.com/ip2location/ip2convert
+module github.com/ip2location/ip2convert/v2
 
 go 1.18
 

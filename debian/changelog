@@ -1,4 +1,8 @@
-ip2convert (1.2.3) jammy; urgency=medium
+ip2convert (2.0.0) jammy; urgency=medium
+
+  * 2.0.0 added timezone and switched to reading from DB11 for City MMDB conversion.
+
+ -- IP2Location <support@ip2location.com>  Fri, 11 Dec 2026 10:08:19 +0800
 
   * 1.2.3 fixed database_type missing a dash.
 

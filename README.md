@@ -4,7 +4,7 @@ This Go command line tool enables user to convert between the following formats:
 
 IP2Location DB1 CSV => MMDB (compatible with GeoLite2-Country MMDB format)
 
-IP2Location DB9 CSV => MMDB (compatible with GeoLite2-City MMDB format)
+IP2Location DB11 CSV => MMDB (compatible with GeoLite2-City MMDB format)
 
 IP2Location IPv6 CSV (DB1 to DB26 supported) => IP2Location BIN (compatible with all official IP2Location SDK & libraries)
 
@@ -15,7 +15,7 @@ Installation
 #### `go install` Installation
 
 ```bash
-go install github.com/ip2location/ip2convert/ip2convert@latest
+go install github.com/ip2location/ip2convert/v2/ip2convert@latest
 ```
 
 
@@ -32,8 +32,8 @@ $GOPATH/bin/ip2convert
 #### Debian/Ubuntu (amd64)
 
 ```bash
-curl -LO https://github.com/ip2location/ip2convert/releases/download/v1.2.3/ip2convert-1.2.3.deb
-sudo dpkg -i ip2convert-1.2.3.deb
+curl -LO https://github.com/ip2location/ip2convert/releases/download/v2.0.0/ip2convert-2.0.0.deb
+sudo dpkg -i ip2convert-2.0.0.deb
 ```
 
 
@@ -87,12 +87,12 @@ After choosing a platform `PLAT` from above, run:
 
 ```bash
 # for Windows, use ".zip" instead of ".tar.gz"
-curl -LO https://github.com/ip2location/ip2convert/releases/download/v1.2.3/ip2convert_1.2.3_${PLAT}.tar.gz
+curl -LO https://github.com/ip2location/ip2convert/releases/download/v2.0.0/ip2convert_2.0.0_${PLAT}.tar.gz
 # OR
-wget https://github.com/ip2location/ip2convert/releases/download/v1.2.3/ip2convert_1.2.3_${PLAT}.tar.gz
+wget https://github.com/ip2location/ip2convert/releases/download/v2.0.0/ip2convert_2.0.0_${PLAT}.tar.gz
 
-tar -xvf ip2convert_1.2.3_${PLAT}.tar.gz
-mv ip2convert_1.2.3_${PLAT} /usr/local/bin/ip2convert
+tar -xvf ip2convert_2.0.0_${PLAT}.tar.gz
+mv ip2convert_2.0.0_${PLAT} /usr/local/bin/ip2convert
 ```
 
 
@@ -117,16 +117,16 @@ ip2convert csv2mmdb -t country -i \myfolder\IPV6-COUNTRY.CSV -o \myfolder\DB1.MM
 ```
 
 
-### Convert IP2Location DB9 IPv6 CSV into MMDB format (compatible with GeoLite2-City MMDB format)
+### Convert IP2Location DB11 IPv6 CSV into MMDB format (compatible with GeoLite2-City MMDB format)
 
-For the commercial DB9, please go to https://www.ip2location.com/database/db9-ip-country-region-city-latitude-longitude-zipcode
+For the commercial DB11, please go to https://www.ip2location.com/database/db11-ip-country-region-city-latitude-longitude-zipcode-timezone
 
-For the free LITE DB9, please go to https://lite.ip2location.com/database/db9-ip-country-region-city-latitude-longitude-zipcode
+For the free LITE DB11, please go to https://lite.ip2location.com/database/db11-ip-country-region-city-latitude-longitude-zipcode-timezone
 
 NOTE: Not all fields in GeoLite2-City are supported for this conversion.
 
 ```bash
-ip2convert csv2mmdb -t city -i \myfolder\IPV6-COUNTRY-REGION-CITY-LATITUDE-LONGITUDE-ZIPCODE.CSV -o \myfolder\DB9.MMDB
+ip2convert csv2mmdb -t city -i \myfolder\IPV6-COUNTRY-REGION-CITY-LATITUDE-LONGITUDE-ZIPCODE-TIMEZONE.CSV -o \myfolder\DB11.MMDB
 ```
 
 

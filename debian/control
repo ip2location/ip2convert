@@ -9,8 +9,8 @@ Build-Depends: debhelper-compat (= 13),
 Vcs-Git: https://github.com/ip2location/ip2convert
 Vcs-browser: https://github.com/ip2location/ip2convert
 Homepage: https://www.ip2location.com
-XS-Go-Import-Path: github.com/ip2location/ip2convert
+XS-Go-Import-Path: github.com/ip2location/ip2convert/v2
 Package: ip2convert
-Version: 1.2.3
+Version: 2.0.0
 Architecture: amd64
 Description: This is the official CLI for converting IP2Location CSV to MMDB.
